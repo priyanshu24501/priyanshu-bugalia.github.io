@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu | AI & Data Science Engineer Portfolio</title>
+  <meta name="description" content="Personal portfolio of Priyanshu — B.Tech CSE (AI & DS) undergraduate at Poornima University (Class of 2028), full-stack developer, and software builder." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            accent: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .grid-bg {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    }
+    .dark .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(129, 140, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 248, 0.07) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          P
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight">Priyanshu<span class="text-indigo-500">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" aria-label="Toggle color theme" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 hover:border-indigo-500/50 text-slate-700 dark:text-slate-300 transition-all">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium shadow-sm shadow-indigo-600/25 transition-all">
+          Let's Talk
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Open menu" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3">
+      <a href="#about" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-500">About</a>
+      <a href="#skills" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-500">Skills</a>
+      <a href="#projects" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-500">Projects</a>
+      <a href="#contact" class="block py-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden grid-bg pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-indigo-500/15 dark:bg-indigo-500/10 blur-3xl rounded-full pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            B.Tech CSE (AI &amp; Data Science) • Class of 2028
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] mb-6">
+            Hi, I’m <span class="bg-gradient-to-r from-indigo-500 via-sky-400 to-indigo-400 bg-clip-text text-transparent">Priyanshu</span>.<br />
+            Building intelligent web tools &amp; scalable software.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-2xl">
+            Computer Science undergraduate at <strong class="text-slate-800 dark:text-slate-200 font-medium">Poornima University</strong> specializing in Artificial Intelligence &amp; Data Science. Focused on full-stack web engineering, interactive browser games, assessment security systems, and data-driven applications.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-4 mb-8">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm shadow-lg shadow-indigo-600/25 transition-all">
+              View Selected Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 hover:border-indigo-500/60 text-slate-800 dark:text-slate-200 font-medium text-sm transition-all">
+              Get in Touch
+            </a>
+          </div>
+
+          <!-- Public Profile Links & Direct Copy Email Pill -->
+          <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+            <a href="https://github.com/priyanshu24501" target="_blank" rel="noopener noreferrer" title="Visit Priyanshu's public GitHub profile" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 text-slate-700 dark:text-slate-300 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+              <span>GitHub: priyanshu-bugalia</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/priyanshu-bugalia-456149390/" target="_blank" rel="noopener noreferrer" title="Visit Priyanshu's public LinkedIn profile" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/60 text-slate-700 dark:text-slate-300 transition-colors">
+              <svg class="w-4 h-4 text-sky-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+              <span>LinkedIn: Priyanshu Bugalia</span>
+            </a>
+
+            <button type="button" onclick="copyText('bugaliapriyanshu3@gmail.com', this)" title="Copy primary email address" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>bugaliapriyanshu3@gmail.com</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">01 // About Me</p>
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Engineering Mindset with Practical Execution</h2>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              I am currently pursuing my <strong class="text-slate-900 dark:text-slate-100 font-medium">B.Tech in Computer Science &amp; Engineering (Artificial Intelligence &amp; Data Science)</strong> at Poornima University, Jaipur. With a first-year <strong class="text-slate-900 dark:text-slate-100 font-medium">8.7 CGPA</strong>, I pair strong core computer science fundamentals—Data Structures, Algorithms, RDBMS, and Operating Systems—with hands-on full-stack software development.
+            </p>
+
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Beyond coursework, I enjoy building and shipping end-to-end applications—from deployed browser games on Google AI Studio to full-stack web studios in VS Code—and participating in national hackathons like <strong class="text-slate-900 dark:text-slate-100 font-medium">Smart India Hackathon (SIH)</strong>. I am open to remote technical internships, freelance web engineering, and collaborative software projects.
+            </p>
+
+            <!-- Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-indigo-600 dark:text-indigo-400">8.7</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">1st Year CGPA</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-sky-600 dark:text-sky-400">2028</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">B.Tech Graduation</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-emerald-600 dark:text-emerald-400">5+</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Core Projects</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Highlights Card -->
+          <div class="lg:col-span-5">
+            <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+                <span class="font-display font-semibold text-lg">Academic &amp; Focus Profile</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono">Active</span>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-slate-100">Poornima University, Jaipur</div>
+                    <div class="text-slate-500 dark:text-slate-400">B.Tech CSE — AI &amp; Data Science (2024–2028)</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-slate-100">Full-Stack &amp; Interactive Web Apps</div>
+                    <div class="text-slate-500 dark:text-slate-400">Browser games, REST backends, &amp; AI Studio apps</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-slate-100">Assessment Security &amp; Big Data</div>
+                    <div class="text-slate-500 dark:text-slate-400">Browser proctoring architecture &amp; SIH analytics</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">02 // Technical Stack</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Skills &amp; Core Competencies</h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+            Click any skill badge to highlight where I apply it in coursework and projects.
+          </p>
+        </div>
+
+        <!-- Interactive Skill Spotlight Banner -->
+        <div id="skillSpotlight" class="mb-8 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between gap-4 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-mono text-xs font-semibold" id="spotlightTitle">Python &amp; Full-Stack</span>
+            <span class="text-slate-700 dark:text-slate-300" id="spotlightDesc">Used to build backend services, AI/media pipelines (AI_TIPTOOL), and data processing scripts.</span>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Languages -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4 font-mono font-bold">
+              { }
+            </div>
+            <h3 class="font-display font-bold text-lg mb-3">Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setSpotlight('Python', 'Primary language for backend APIs, AI/data workflows, and automation scripts.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">Python</button>
+              <button type="button" onclick="setSpotlight('C++', 'Applied for Data Structures & Algorithms, memory management, and competitive problem solving.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">C++</button>
+              <button type="button" onclick="setSpotlight('C', 'Foundational procedural programming, pointers, and low-level system logic.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">C</button>
+              <button type="button" onclick="setSpotlight('JavaScript (ES6+)', 'Interactive DOM manipulation, 2D canvas game physics, and client-side state logic.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">JavaScript</button>
+              <button type="button" onclick="setSpotlight('SQL & PL/SQL', 'Relational schema design, complex joins, stored packages, and query optimization.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">SQL / PL/SQL</button>
+            </div>
+          </div>
+
+          <!-- Web & Backend -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center mb-4 font-mono font-bold">
+              &lt;/&gt;
+            </div>
+            <h3 class="font-display font-bold text-lg mb-3">Web Development</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setSpotlight('HTML5 & Canvas', 'Semantic web structures and interactive HTML5 Canvas rendering for browser games.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white transition-colors">HTML5 / Canvas</button>
+              <button type="button" onclick="setSpotlight('CSS3 & Tailwind', 'Responsive layouts, dark/light theming, glassmorphism, and utility-first UI systems.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white transition-colors">CSS3 / Tailwind</button>
+              <button type="button" onclick="setSpotlight('Python Web Backends', 'Connecting frontend upload interfaces with Python processing pipelines.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white transition-colors">Python Backend</button>
+              <button type="button" onclick="setSpotlight('Google AI Studio Apps', 'Rapid prototyping and live deployment of interactive web apps on ai.studio.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white transition-colors">AI Studio Deploy</button>
+            </div>
+          </div>
+
+          <!-- Core CS & AI/DS -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-4 font-mono font-bold">
+              AI
+            </div>
+            <h3 class="font-display font-bold text-lg mb-3">CS &amp; Data Science</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setSpotlight('Data Structures & Algorithms', 'Heaps, trees, graphs, sorting, and complexity optimization in C++.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition-colors">DSA (C++)</button>
+              <button type="button" onclick="setSpotlight('RDBMS', 'Normalization, ACID transactions, indexing, and PL/SQL package encapsulation.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition-colors">RDBMS</button>
+              <button type="button" onclick="setSpotlight('Operating Systems', 'Process scheduling, memory management, concurrency, and system architecture.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition-colors">Operating Systems</button>
+              <button type="button" onclick="setSpotlight('Big Data Analytics', 'Multi-source meteorological data ingestion and predictive modeling (SIH 2026).')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition-colors">Big Data Analytics</button>
+            </div>
+          </div>
+
+          <!-- Tools & Workflow -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-4 font-mono font-bold">
+              ⌘
+            </div>
+            <h3 class="font-display font-bold text-lg mb-3">Tools &amp; Workflow</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setSpotlight('VS Code', 'Primary IDE for full-stack development, debugging, and extensions workflow.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white transition-colors">VS Code</button>
+              <button type="button" onclick="setSpotlight('Git & GitHub', 'Version control, collaborative repositories, and static site deployment.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white transition-colors">Git &amp; GitHub</button>
+              <button type="button" onclick="setSpotlight('Browser Security & DevTools', 'Page Visibility API analysis, tab-focus monitoring, and network inspection.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white transition-colors">Chrome DevTools</button>
+              <button type="button" onclick="setSpotlight('Media & Content Pipelines', 'Short-form video editing, audio-visual pacing, and digital growth analytics.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white transition-colors">Media Production</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">03 // Selected Work</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Featured Engineering Projects</h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="projectFilters">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-medium bg-indigo-600 text-white transition-all">All Projects (5)</button>
+            <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-500/20 transition-all">Web &amp; Games</button>
+            <button data-filter="security" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-500/20 transition-all">Security</button>
+            <button data-filter="data" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-500/20 transition-all">Data &amp; Core CS</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid md:grid-cols-2 gap-8" id="projectsGrid">
+          <!-- Deployed Live Project: Brick & Ball Hit Game -->
+          <article data-category="fullstack" class="project-card group rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-500/40 overflow-hidden hover:border-indigo-500 transition-all flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-fuchsia-600 via-indigo-600 to-cyan-500 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 backdrop-blur-md text-emerald-300 text-xs font-mono">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Live Deployed App
+                  </span>
+                  <span class="text-white/90 font-mono text-xs">ai.studio</span>
+                </div>
+                <h3 class="text-2xl font-display font-bold text-white tracking-tight">Brick &amp; Ball Hit Game</h3>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Interactive arcade brick-breaker web game built and deployed live on Google AI Studio, featuring smooth paddle controls, real-time ball collision physics, score tracking, and responsive browser gameplay.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Interactive Game</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">2D Collision Physics</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Google AI Studio</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
+              <button type="button" onclick="openModal('brickgame')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5">
+                Inspect Architecture
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://brickandballhitgame.ai.studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-medium shadow-sm transition-colors">
+                Play Live ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 1: AI_TIPTOOL -->
+          <article data-category="fullstack" class="project-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/50 transition-all flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-indigo-600 via-purple-600 to-sky-500 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-xs font-mono">Full-Stack AI Studio</span>
+                  <span class="text-white/80 font-mono text-xs">2026</span>
+                </div>
+                <h3 class="text-2xl font-display font-bold text-white tracking-tight">AI_TIPTOOL — Cinematic Outfit &amp; Music Studio</h3>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  End-to-end web studio allowing users to upload portraits, receive face-shape-aware hair and beard styling suggestions, swap studio backgrounds, match background audio tracks, and render cinematic short-form videos.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">HTML/CSS/JS</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Python Backend</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Media Pipeline</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
+              <button type="button" onclick="openModal('aitiptool')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5">
+                Inspect Architecture
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-indigo-500 transition-colors">GitHub Profile ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 2: Online Assessment Anti-Cheating System -->
+          <article data-category="security" class="project-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-sky-500/50 transition-all flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-slate-800 via-sky-900 to-cyan-700 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-sky-200 text-xs font-mono">Assessment Security</span>
+                  <span class="text-white/80 font-mono text-xs">2026</span>
+                </div>
+                <h3 class="text-2xl font-display font-bold text-white tracking-tight">Online Assessment Anti-Cheating System</h3>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Browser-level proctoring architecture built to detect tab switching, Page Visibility API spoofing, focus loss, and unauthorized clipboard activity during remote technical interviews and online exams.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">JavaScript</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Browser Security</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Event Telemetry</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
+              <button type="button" onclick="openModal('anticheat')" class="text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1.5">
+                Inspect Architecture
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-sky-500 transition-colors">GitHub Profile ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 3: National Weather Big Data Analytics -->
+          <article data-category="data" class="project-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-emerald-500/50 transition-all flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-emerald-200 text-xs font-mono">Smart India Hackathon 2026</span>
+                  <span class="text-white/80 font-mono text-xs">SIH 2026</span>
+                </div>
+                <h3 class="text-2xl font-display font-bold text-white tracking-tight">National Weather Big Data Analytics</h3>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Scalable meteorological analytics concept designed for SIH 2026 to aggregate regional weather telemetry, detect extreme anomaly patterns early, and visualize actionable climate alerts.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Big Data</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Python</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Data Visualization</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
+              <button type="button" onclick="openModal('sih')" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5">
+                Inspect Architecture
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-emerald-500 transition-colors">GitHub Profile ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 4: Core CS -->
+          <article data-category="data" class="project-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-amber-500/50 transition-all flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-amber-600 via-orange-600 to-rose-700 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-amber-100 text-xs font-mono">Algorithms &amp; Databases</span>
+                  <span class="text-white/80 font-mono text-xs">Core CS</span>
+                </div>
+                <h3 class="text-2xl font-display font-bold text-white tracking-tight">Heap Data Structures &amp; PL/SQL Systems</h3>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Algorithmic implementations of Min/Max Heaps and Priority Queues in C++, paired with modular PL/SQL packages and source-code wrapping for secure enterprise database operations.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">C++</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Heap / Priority Queue</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Oracle PL/SQL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
+              <button type="button" onclick="openModal('corecs')" class="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1.5">
+                Inspect Architecture
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-amber-500 transition-colors">GitHub Profile ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- GitHub Repositories CTA -->
+        <div class="mt-10 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm text-slate-600 dark:text-slate-400">
+            Explore source code, academic repositories, and ongoing experiments on my public GitHub profile.
+          </div>
+          <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-indigo-600 text-white text-xs font-mono font-medium transition-colors shrink-0">
+            Visit github.com/priyanshu-bugalia ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <!-- Contact Info & Direct Copy Cards -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">04 // Get In Touch</p>
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Let’s Build Something Together</h2>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                Looking for an AI &amp; Data Science intern, full-stack web developer, or hackathon teammate? Send a message directly through the form or copy my email address below to reach out from your preferred mail client.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Priority Email Card -->
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/40 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Primary Email</span>
+                    <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-mono font-semibold uppercase">Priority</span>
+                  </div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-slate-100 truncate select-all">
+                    bugaliapriyanshu3@gmail.com
+                  </div>
+                </div>
+                <button type="button" onclick="copyText('bugaliapriyanshu3@gmail.com', this)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono shrink-0 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Secondary University Email Card -->
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">University Email</span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-mono">Secondary</span>
+                  </div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-slate-100 truncate select-all">
+                    2025btechaidspriyanshu24501@poornima.edu.in
+                  </div>
+                </div>
+                <button type="button" onclick="copyText('2025btechaidspriyanshu24501@poornima.edu.in', this)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-xs font-mono shrink-0 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Public Profile Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                  <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-w-0 group">
+                    <svg class="w-5 h-5 text-slate-800 dark:text-slate-200 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold group-hover:text-indigo-500 transition-colors">GitHub</div>
+                      <div class="text-[11px] font-mono text-slate-500 truncate">@priyanshu-bugalia</div>
+                    </div>
+                  </a>
+                  <button type="button" onclick="copyText('https://github.com/priyanshu-bugalia', this)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-[11px] font-mono shrink-0 transition-colors">
+                    URL
+                  </button>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                  <a href="https://www.linkedin.com/in/priyanshu-bugalia/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-w-0 group">
+                    <svg class="w-5 h-5 text-sky-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold group-hover:text-sky-500 transition-colors">LinkedIn</div>
+                      <div class="text-[11px] font-mono text-slate-500 truncate">Priyanshu Bugalia</div>
+                    </div>
+                  </a>
+                  <button type="button" onclick="copyText('https://www.linkedin.com/in/priyanshu-bugalia/', this)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white text-[11px] font-mono shrink-0 transition-colors">
+                    URL
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Location &amp; Availability</div>
+                <div class="text-sm font-medium">Jaipur, Rajasthan, India • Remote / Hybrid</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" novalidate class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Your Name *</label>
+                  <input type="text" id="name" name="name" required placeholder="e.g., Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm transition-colors" />
+                  <p id="nameError" class="hidden text-xs text-rose-500 mt-1.5">Please enter your name.</p>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Email Address *</label>
+                  <input type="email" id="email" name="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm transition-colors" />
+                  <p id="emailError" class="hidden text-xs text-rose-500 mt-1.5">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Inquiry Type</label>
+                <select id="subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm transition-colors">
+                  <option value="Internship / Role Opportunity">Internship / Role Opportunity</option>
+                  <option value="Freelance Web Development">Freelance Web Development</option>
+                  <option value="Hackathon / Project Collaboration">Hackathon / Project Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Message *</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project, timeline, or opportunity..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm transition-colors resize-none"></textarea>
+                <p id="messageError" class="hidden text-xs text-rose-500 mt-1.5">Please enter a message (at least 10 characters).</p>
+              </div>
+
+              <button id="submitBtn" type="submit" class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-medium text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2">
+                <span id="submitBtnText">Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+
+              <!-- Form Status Banner -->
+              <div id="formStatus" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 bg-white/50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono">
+      <div>© <span id="year"></span> Priyanshu • B.Tech CSE (AI &amp; DS), Poornima University</div>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="https://brickandballhitgame.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Brick &amp; Ball Game</a>
+        <a href="https://github.com/priyanshu-bugalia" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/priyanshu-bugalia/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-500 transition-colors">LinkedIn</a>
+        <button type="button" onclick="copyText('bugaliapriyanshu3@gmail.com', this)" class="hover:text-indigo-500 transition-colors">Copy Primary Email</button>
+        <a href="#top" class="hover:text-indigo-500 transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
+      <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500 hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+      <div id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-mono"></div>
+      <h3 id="modalTitle" class="text-2xl font-display font-bold"></h3>
+      <p id="modalSummary" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+      <div class="space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-500">Key Technical Highlights</div>
+        <ul id="modalHighlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5"></ul>
+      </div>
+      <div id="modalLiveLinkWrapper" class="hidden pt-2">
+        <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-medium transition-colors">
+          Launch Live App ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle with localStorage persistence
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Skill Spotlight
+    function setSpotlight(title, desc) {
+      document.getElementById('spotlightTitle').textContent = title;
+      document.getElementById('spotlightDesc').textContent = desc;
+    }
+
+    // Project Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('bg-slate-200/70', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.remove('bg-slate-200/70', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Project Architecture Modal Data
+    const projectDetails = {
+      brickgame: {
+        badge: 'Live Web Game • Google AI Studio',
+        title: 'Brick & Ball Hit Game',
+        summary: 'A browser-based arcade brick-breaker game built and deployed live on Google AI Studio with responsive controls, real-time ball reflection physics, and progressive gameplay.',
+        highlights: [
+          'Real-time 2D collision detection across paddle, walls, and multi-row brick grids.',
+          'Responsive mouse and touch paddle tracking with dynamic bounce angles.',
+          'Deployed and publicly playable at brickandballhitgame.ai.studio.'
+        ],
+        liveUrl: 'https://brickandballhitgame.ai.studio'
+      },
+      aitiptool: {
+        badge: 'Full-Stack Web + Python',
+        title: 'AI_TIPTOOL — Cinematic Outfit & Music Studio',
+        summary: 'A full-stack creative studio web application built with HTML, CSS, JavaScript, and a Python backend to automate portrait styling and cinematic short-video composition.',
+        highlights: [
+          'Interactive portrait upload with face-cut analysis for tailored hairstyle and beard recommendations.',
+          'Automated studio background replacement and synchronized background music pairing.',
+          'Modular frontend-to-Python processing pipeline designed for fast short-form video export.'
+        ]
+      },
+      anticheat: {
+        badge: 'Browser Telemetry & Security',
+        title: 'Online Assessment Anti-Cheating System',
+        summary: 'Research and implementation of client-side assessment integrity checks aimed at preventing tab-switching and visibility-API bypasses during online exams.',
+        highlights: [
+          'Detects window blur, focus loss, and Page Visibility state transitions in real time.',
+          'Logs suspicious shortcut combinations, clipboard events, and multi-tab anomalies.',
+          'Designed lightweight telemetry hooks compatible with web-based coding tests.'
+        ]
+      },
+      sih: {
+        badge: 'Smart India Hackathon 2026',
+        title: 'National Weather Big Data Analytics Platform',
+        summary: 'Structured hackathon solution architecture for ingesting and analyzing large-scale meteorological datasets to improve localized forecasting and early warnings.',
+        highlights: [
+          'Unified ingestion pipeline for multi-region weather sensors and historical climate records.',
+          'Anomaly detection layer for extreme rainfall and heatwave threshold alerts.',
+          'Clean dashboard interface tailored for rapid decision-making.'
+        ]
+      },
+      corecs: {
+        badge: 'C++ & Oracle PL/SQL',
+        title: 'Heap Data Structures & PL/SQL Systems',
+        summary: 'Core computer science implementations covering priority-based data structures in C++ and modular enterprise database logic in PL/SQL.',
+        highlights: [
+          'Custom Binary Min-Heap and Max-Heap implementations with O(log n) insertion and extraction.',
+          'Encapsulated PL/SQL packages with procedural abstraction and code wrapping.',
+          'Benchmarked time and space trade-offs across sorting and scheduling workloads.'
+        ]
+      }
+    };
+
+    function openModal(key) {
+      const item = projectDetails[key];
+      if (!item) return;
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSummary').textContent = item.summary;
+      const list = document.getElementById('modalHighlights');
+      list.innerHTML = item.highlights.map(h => `<li>${h}</li>`).join('');
+
+      const liveWrapper = document.getElementById('modalLiveLinkWrapper');
+      const liveLink = document.getElementById('modalLiveLink');
+      if (item.liveUrl) {
+        liveLink.href = item.liveUrl;
+        liveWrapper.classList.remove('hidden');
+      } else {
+        liveWrapper.classList.add('hidden');
+      }
+
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeModal();
+    });
+
+    // Copy text helper
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 1800);
+      });
+    }
+
+    // Contact Form Validation & FormSubmit Delivery
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value.trim();
+
+      const nameErr = document.getElementById('nameError');
+      const emailErr = document.getElementById('emailError');
+      const msgErr = document.getElementById('messageError');
+      const statusBanner = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitBtnText = document.getElementById('submitBtnText');
+
+      let valid = true;
+      nameErr.classList.toggle('hidden', name.length > 0);
+      if (!name) valid = false;
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      emailErr.classList.toggle('hidden', emailValid);
+      if (!emailValid) valid = false;
+
+      msgErr.classList.toggle('hidden', message.length >= 10);
+      if (message.length < 10) valid = false;
+
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'Sending...';
+      statusBanner.classList.add('hidden');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/bugaliapriyanshu3@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            _subject: `Portfolio Inquiry: ${subject} (${name})`,
+            inquiry_type: subject,
+            message: message
+          })
+        });
+
+        const result = await response.json();
+        statusBanner.classList.remove('hidden', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-600', 'dark:text-rose-300');
+        statusBanner.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-700', 'dark:text-emerald-300');
+
+        if (response.ok && (result.success === 'true' || result.success === true)) {
+          statusBanner.innerHTML = `<strong>Message sent, ${name}!</strong> Delivered to <code>bugaliapriyanshu3@gmail.com</code>.`;
+          contactForm.reset();
+        } else {
+          statusBanner.innerHTML = `<strong>Almost ready, ${name}!</strong> Check <code>bugaliapriyanshu3@gmail.com</code> for the one-time FormSubmit activation link to receive submissions.`;
+        }
+      } catch (err) {
+        statusBanner.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-700', 'dark:text-emerald-300');
+        statusBanner.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-600', 'dark:text-rose-300');
+        statusBanner.innerHTML = `Could not reach the mail relay right now. Please copy <strong>bugaliapriyanshu3@gmail.com</strong> above and send your message directly.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Send Message';
+      }
+    });
+  </script>
+</body>
+</html>
